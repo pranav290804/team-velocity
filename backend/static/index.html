@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroSense AI | Dashboard</title>
+    <!-- Modern Typography: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" class="logo-icon" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 22h20L12 2z" fill="currentColor"/>
+                </svg>
+                <span>AeroSense AI</span>
+            </div>
+            <div class="user-profile">
+                <span>User</span>
+                <div class="avatar"></div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <!-- Sidebar (Signal Inbox) -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h2>SIGNAL INBOX <span class="active-count" id="active-count">(3 ACTIVE)</span></h2>
+                </div>
+                <div class="search-box" style="padding: 0 16px 12px 16px;">
+                    <div style="position: relative;">
+                        <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: 0.5;">🔍</span>
+                        <input type="text" id="signal-search" placeholder="Search signals..." style="width: 100%; padding: 8px 10px 8px 30px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: var(--text-dark); outline: none;">
+                    </div>
+                </div>
+                <div class="signal-list" id="signal-list" style="max-height: 80vh;">
+                    <!-- Signals injected via JS -->
+                    <div class="skeleton-signal"></div>
+                    <div class="skeleton-signal"></div>
+                </div>
+            </aside>
+
+            <!-- Main Panel -->
+            <section class="main-panel" id="main-panel">
+                <div class="main-placeholder" id="main-placeholder">
+                    <h2>Select a Signal to View Intel</h2>
+                    <p>Agentic Horizon Scout is scanning...</p>
+                </div>
+                
+                <div class="signal-intel glass-panel hidden" id="signal-intel">
+                    <h1 class="selected-title" id="intel-title">SELECTED: - | -</h1>
+                    
+                    <!-- Strategic Context -->
+                    <div class="strategic-context">
+                        <h2>1. STRATEGIC CONTEXT <span>(Selected Event Logic)</span></h2>
+                        <div class="context-grid">
+                            <div class="context-pill">
+                                <strong>Agent Logic:</strong> <span id="agent-logic-text">-</span>
+                                <ul>
+                                    <li>Recommended action: <span id="recommended-action-text">-</span></li>
+                                </ul>
+                            </div>
+                            <div class="revenue-lift">
+                                <h3 id="revenue-lift-value">$+0</h3>
+                                <p>ESTIMATED REVENUE LIFT</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expanded View: Flights -->
+                    <div class="affected-flights">
+                        <h2>2. EXPANDED VIEW: AFFECTED FLIGHTS</h2>
+                        <div class="search-box search-flights">
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" placeholder="Search flight ID or route...">
+                        </div>
+                        
+                        <div class="flights-container" id="flights-container">
+                            <!-- Injected Flights here -->
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="action-bar">
+                        <button class="btn-decline" id="btn-decline">Decline Strategy</button>
+                        <button class="btn-approve" id="btn-approve">Approve & Execute All</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>
